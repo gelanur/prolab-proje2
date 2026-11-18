@@ -1,3 +1,4 @@
+import java.awt.AlphaComposite;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.GradientPaint;
@@ -12,6 +13,37 @@ public final class RobotCizim {
 
     private RobotCizim() { }
 
+    /** Yumuşak yer gölgesi. olcek 1 = normal, daha küçük = robot yerden yükselmiş. */
+    private static void golgeCiz(Graphics2D g, double cx, double cy, double r, double olcek) {
+        g.setColor(new Color(90, 30, 70, (int) (38 * olcek)));
+        g.fill(new Ellipse2D.Double(cx - r * 0.95 * olcek, cy + r * 1.0, r * 1.9 * olcek, r * 0.5 * olcek));
+    }
+
+    /** Hareket efektiyle (kayma, ölçek, saydamlık, dönüş) çizer. Gölge yerde kalır. */
+    public static void ciz(Graphics2D g0, Govde govde, int numara, Yon yon, Durum durum,
+                           double cx, double cy, double hucre, double olcek, Govde.Poz poz, double faz) {
+        Graphics2D g = (Graphics2D) g0.create();
+        Tema.kaliteAc(g);
+        double r = hucre * 0.29 * olcek;
+        double cyGovde = cy - hucre * 0.05 * olcek;
+        if (poz.alfa() < 1.0) {
+            g.setComposite(AlphaComposite.SrcOver.derive((float) Math.max(0.0, poz.alfa())));
+        }
+        // gölge yerde: robot yükseldikçe küçülür
+        double yukseklik = Math.max(0, -poz.dy());
+        golgeCiz(g, cx, cyGovde, r, Math.max(0.35, 1 - yukseklik * 1.6));
+
+        g.translate(poz.dx() * hucre, poz.dy() * hucre);
+        g.translate(cx, cy);
+        g.scale(poz.olcekX(), poz.olcekY());
+        if (poz.aci() != 0) {
+            g.rotate(poz.aci());
+        }
+        g.translate(-cx, -cy);
+        govdeCiz(g, govde, numara, yon, durum, cx, cy, hucre, olcek, faz, false);
+        g.dispose();
+    }
+
     /**
      * @param cx,cy  hücre merkezi
      * @param hucre  hücre kenarı (çizim bu ölçüye göre ölçeklenir)
@@ -19,6 +51,11 @@ public final class RobotCizim {
      */
     public static void ciz(Graphics2D g0, Govde govde, int numara, Yon yon, Durum durum,
                            double cx, double cy, double hucre, double olcek) {
+        govdeCiz(g0, govde, numara, yon, durum, cx, cy, hucre, olcek, 0, true);
+    }
+
+    private static void govdeCiz(Graphics2D g0, Govde govde, int numara, Yon yon, Durum durum,
+                                 double cx, double cy, double hucre, double olcek, double faz, boolean golge) {
         Graphics2D g = (Graphics2D) g0.create();
         Tema.kaliteAc(g);
         double r = hucre * 0.29 * olcek;
@@ -28,11 +65,11 @@ public final class RobotCizim {
             renk = Tema.karistir(renk, new Color(0xCFC3CC), 0.55);
         }
 
-        // yumuşak gölge
-        g.setColor(new Color(90, 30, 70, 38));
-        g.fill(new Ellipse2D.Double(cx - r * 0.95, cy + r * 1.0, r * 1.9, r * 0.5));
+        if (golge) {
+            golgeCiz(g, cx, cy, r, 1.0);
+        }
 
-        govde.arkaAksesuarCiz(g, cx, cy, r);
+        govde.arkaAksesuarCiz(g, cx, cy, r, faz);
 
         // gövde
         Ellipse2D govdeSekli = new Ellipse2D.Double(cx - r, cy - r, r * 2, r * 2);
@@ -77,7 +114,7 @@ public final class RobotCizim {
             g.draw(new Arc2D.Double(cx - r * 0.2, cy + r * 0.28, r * 0.4, r * 0.3, 200, 140, Arc2D.OPEN));
         }
 
-        govde.onAksesuarCiz(g, cx, cy, r);
+        govde.onAksesuarCiz(g, cx, cy, r, faz);
 
         // bakış yönü oku
         Path2D ok = new Path2D.Double();

@@ -1,0 +1,6 @@
+# özel harita denemesi
+ILERI 11
+SAG
+ILERI 1
+SOL
+ILERI 11

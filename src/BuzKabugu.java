@@ -12,6 +12,7 @@ public class BuzKabugu extends Zemin {
         return "Kayabilen robot " + Sabitler.BUZ_KAYMA_MALIYET + " enerjiyle buz bitene kadar kayar. Uçabilen "
                 + Sabitler.BUZ_UCAN_MALIYET + ", diğerleri " + Sabitler.BUZ_MALIYET + " enerji.";
     }
+    @Override public boolean zorlu() { return true; }
     @Override public Color renk() { return new Color(0xCFEBFC); }
 
     @Override public boolean kaygan() { return true; }
@@ -47,5 +48,13 @@ public class BuzKabugu extends Zemin {
         g.draw(new Line2D.Double(x + s * 0.5, y + s * 0.82, x + s * 0.8, y + s * 0.4));
         g.setColor(new Color(0x8CC4EA));
         g.draw(new Line2D.Double(x + s * 0.18, y + s * 0.5, x + s * 0.3, y + s * 0.3));
+    }
+
+    @Override
+    public void girisEfektiUret(Efekt.Uretici u, double x, double y) {
+        for (int i = 0; i < 6; i++) {
+            u.ekle(Efekt.Tur.ELMAS, x + (Math.random() - 0.5) * 0.5, y + (Math.random() - 0.5) * 0.3,
+                    new Color(0xA9DBF5), 0.06, 0.5, 0, 700, Math.random() * 3);
+        }
     }
 }

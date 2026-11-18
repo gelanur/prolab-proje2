@@ -20,7 +20,7 @@ public class Simulasyon {
     /** Tüm komut listesini yürütür; her adımın görüntüsünü kare olarak saklar. */
     public Simulasyon calistir() {
         kareler.clear();
-        kareler.add(new Kare(0, "", 0, "Başlangıç: robotlar doğuya bakarak dizildi.", dunya.goruntuler()));
+        kareler.add(new Kare(0, "", 0, "Başlangıç: robotlar doğuya bakarak dizildi.", dunya.goruntuler(), List.of()));
         int komutNo = 0;
         for (Komut komut : komutlar) {
             komutNo++;
@@ -30,7 +30,8 @@ public class Simulasyon {
                 RobotGoruntu sonra = robot.goruntu();
                 String mesaj = "Komut " + komutNo + " (" + komut.metin() + "), R" + robot.numara() + " "
                         + robot.govde().ad() + ": " + anlat(once, sonra);
-                kareler.add(new Kare(komutNo, komut.metin(), robot.numara(), mesaj, dunya.goruntuler()));
+                kareler.add(new Kare(komutNo, komut.metin(), robot.numara(), mesaj, dunya.goruntuler(),
+                        robot.adimKaydiniAl()));
             }
         }
         return this;

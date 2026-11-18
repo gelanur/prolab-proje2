@@ -11,6 +11,7 @@ public class TozFirtinasi extends Zemin {
         return Sabitler.TOZ_MALIYET + " enerji. Uçabilen robot " + Sabitler.TOZ_UCAN_MALIYET
                 + " enerjiyle girer ama savrulur: ilerleyemez, komut kesilir.";
     }
+    @Override public boolean zorlu() { return true; }
     @Override public Color renk() { return new Color(0xF8C9A2); }
 
     @Override
@@ -30,6 +31,14 @@ public class TozFirtinasi extends Zemin {
         for (double[] n : noktalar) {
             double d = s * n[2] * 2;
             g.fill(new Ellipse2D.Double(x + s * n[0] - d / 2, y + s * n[1] - d / 2, d, d));
+        }
+    }
+
+    @Override
+    public void girisEfektiUret(Efekt.Uretici u, double x, double y) {
+        for (int i = 0; i < 5; i++) {
+            u.ekle(Efekt.Tur.BULUT, x + (Math.random() - 0.5) * 0.6, y + (Math.random() - 0.5) * 0.4,
+                    new Color(0xD9B48F), 0.12, 0.25, 1.5, 850, 0);
         }
     }
 }

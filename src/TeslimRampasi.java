@@ -32,4 +32,13 @@ public class TeslimRampasi extends Zemin {
         }
         g.setClip(eskiKlip);
     }
+
+    @Override
+    public void girisEfektiUret(Efekt.Uretici u, double x, double y) {
+        Color[] renkler = {new Color(0xFF6FA8), new Color(0xFFD166), new Color(0xB28DFF), new Color(0x6FD3B0)};
+        for (int i = 0; i < 12; i++) {
+            u.ekle(Efekt.Tur.YILDIZ, x + (Math.random() - 0.5) * 0.8, y + (Math.random() - 0.3) * 0.6,
+                    renkler[i % renkler.length], 0.08 + Math.random() * 0.05, 0.9, 0.4, 1000, Math.random() * 3);
+        }
+    }
 }

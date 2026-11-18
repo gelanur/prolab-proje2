@@ -17,6 +17,7 @@ import java.awt.event.ActionEvent;
 public class AnaPanel extends JPanel {
 
     private final Oynatici oynatici;
+    private final TahtaPaneli tahta;
     private Timer zamanlayici;
 
     public AnaPanel(Simulasyon simulasyon) {
@@ -28,7 +29,8 @@ public class AnaPanel extends JPanel {
         JPanel sol = new JPanel(new BorderLayout(0, 6));
         sol.setOpaque(false);
         sol.add(new BaslikPaneli(oynatici.robotSayisi()), BorderLayout.NORTH);
-        sol.add(new TahtaPaneli(oynatici), BorderLayout.CENTER);
+        tahta = new TahtaPaneli(oynatici);
+        sol.add(tahta, BorderLayout.CENTER);
         sol.add(new DurumPaneli(oynatici), BorderLayout.SOUTH);
         add(sol, BorderLayout.CENTER);
 
@@ -78,7 +80,7 @@ public class AnaPanel extends JPanel {
                 long simdi = System.nanoTime();
                 double ms = (simdi - onceki[0]) / 1_000_000.0;
                 onceki[0] = simdi;
-                if (oynatici.tik(ms) || oynatici.oynuyor()) {
+                if (oynatici.tik(ms) || oynatici.oynuyor() || tahta.parcacikVar()) {
                     repaint();
                 }
             });

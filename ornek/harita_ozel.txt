@@ -1,0 +1,18 @@
+# Kendi eklediğimiz ISINLANAN gövdesi (robot 5) ve S (sakız) zemini içeren harita
+BOYUT 12 9
+ENERJI 24
+ROBOT 1 KIZAKLI
+ROBOT 2 PALETLI
+ROBOT 3 HAVALI
+ROBOT 4 SICRAYAN
+ROBOT 5 ISINLANAN
+HARITA
+1.I.TTTT.IIH
+..IK..S....H
+2.IK.IIX...H
+..I.K......H
+3...K..SSS.H
+.........T.H
+4.~~~~IIII.H
+..KKKK...T.H
+5.S.~~~S...H

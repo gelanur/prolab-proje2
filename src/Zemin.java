@@ -37,8 +37,17 @@ public abstract class Zemin {
     /** Kayabilen gövde bu zeminde kayar mı? */
     public boolean kaygan() { return false; }
 
+    /** Zorlu zemin mi? (toz, kaya, göl, buz, sakız): robotlar burada efekt bırakır. */
+    public boolean zorlu() { return false; }
+
+    /** Normalde geçilemeyen ama süzülerek/ışınlanarak aşılabilen alan mı? (göl) */
+    public boolean gecitsizAlan() { return false; }
+
     /** Girilince paket teslim edilen hücre mi? */
     public boolean teslimNoktasi() { return false; }
+
+    /** Bir robot bu hücreye girdiğinde zeminin kendi görsel efekti (toz, kırık, su dalgası...). */
+    public void girisEfektiUret(Efekt.Uretici u, double x, double y) { }
 
     // ---- Alt sınıfların ortak kullandığı yardımcılar ----
 

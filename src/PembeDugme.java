@@ -39,6 +39,9 @@ public class PembeDugme extends JComponent {
     }
 
     public void metinAyarla(String yeni) {
+        if (yeni.equals(metin)) {
+            return;
+        }
         metin = yeni;
         revalidate();
         repaint();

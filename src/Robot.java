@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Bir kargo robotu. Konum, yön, enerji ve durum YALNIZCA bu sınıfın kendi metotlarıyla değişir
  * (alanlar private, dışarıya sadece okuma yöntemleri ve davranış metotları açık).
@@ -13,6 +16,7 @@ public class Robot {
     private Yon yon = Yon.E;
     private int enerji;
     private Durum durum = Durum.AKTIF;
+    private final List<Adim> adimKaydi = new ArrayList<>();   // yalnızca animasyon içindir
 
     public Robot(int numara, Govde govde, int enerji, int x, int y) {
         this.numara = numara;
@@ -42,14 +46,18 @@ public class Robot {
     /** 90 derece sağa döner; hareket etmez, enerji harcamaz. */
     public void sagaDon() {
         if (aktifMi()) {
+            Yon once = yon;
             yon = yon.sag();
+            adimKaydi.add(Adim.dondu(x, y, once, yon));
         }
     }
 
     /** 90 derece sola döner; hareket etmez, enerji harcamaz. */
     public void solaDon() {
         if (aktifMi()) {
+            Yon once = yon;
             yon = yon.sol();
+            adimKaydi.add(Adim.dondu(x, y, once, yon));
         }
     }
 
@@ -66,17 +74,22 @@ public class Robot {
         int hx = x + yon.dx();
         int hy = y + yon.dy();
         if (!dunya.harita().icerde(hx, hy) || dunya.robotVar(hx, hy)) {
-            return false;                                   // kenar ya da başka robot
+            adimKaydi.add(Adim.yerinde(Adim.Tur.ENGELLENDI, x, y, yon));   // kenar ya da başka robot
+            return false;
         }
         Zemin zemin = dunya.harita().zemin(hx, hy);
         Gecis gecis = zemin.gecisHesapla(govde, dunya.baglam(this));
         if (gecis.engellendi()) {
+            adimKaydi.add(Adim.yerinde(Adim.Tur.ENGELLENDI, x, y, yon));
             return false;
         }
         if (gecis.maliyet() > enerji) {                     // adımın bedelini ödeyemiyor
             durum = Durum.ENERJISIZ;
+            adimKaydi.add(Adim.yerinde(Adim.Tur.ENERJISIZ, x, y, yon));
             return false;
         }
+        int sx = x;
+        int sy = y;
         enerji -= gecis.maliyet();
         if (gecis.hareketVar()) {
             x = gecis.hedefX();
@@ -85,7 +98,19 @@ public class Robot {
         if (gecis.teslim()) {
             durum = Durum.TESLIM;
         }
+        if (gecis.hareketVar()) {
+            adimKaydi.add(Adim.yurudu(sx, sy, x, y, yon, gecis.komutuKes(), gecis.teslim()));
+        } else {
+            adimKaydi.add(Adim.yerinde(Adim.Tur.SAVRULDU, x, y, yon));
+        }
         return aktifMi() && !gecis.komutuKes();
+    }
+
+    /** Son komutta atılan adımları verir ve kaydı sıfırlar (yalnızca animasyon içindir). */
+    public List<Adim> adimKaydiniAl() {
+        List<Adim> kopya = new ArrayList<>(adimKaydi);
+        adimKaydi.clear();
+        return kopya;
     }
 
     /** Değişmez bir anlık görüntü (oynatıcı ve çıktı için). */

@@ -15,6 +15,7 @@ public class Main {
         boolean sadeceMetin = false;
         String png = null;
         int pngKare = -1;
+        double pngAnim = -1;
         for (int i = 0; i < args.length; i++) {
             if (args[i].equals("--cli")) {
                 sadeceMetin = true;
@@ -23,6 +24,8 @@ public class Main {
                 if (i + 1 < args.length && args[i + 1].matches("\\d+")) {
                     pngKare = Integer.parseInt(args[++i]);
                 }
+            } else if (args[i].equals("--anim") && i + 1 < args.length) {
+                pngAnim = Double.parseDouble(args[++i]);
             } else {
                 yollar.add(args[i]);
             }
@@ -60,7 +63,7 @@ public class Main {
         }
 
         if (png != null) {
-            OyunPenceresi.ekranGoruntusuAl(simulasyon, png, pngKare);
+            OyunPenceresi.ekranGoruntusuAl(simulasyon, png, pngKare, pngAnim);
         } else if (!sadeceMetin && !java.awt.GraphicsEnvironment.isHeadless()) {
             OyunPenceresi.ac(simulasyon);
         }

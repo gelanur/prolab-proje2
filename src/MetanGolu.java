@@ -12,6 +12,8 @@ public class MetanGolu extends Zemin {
         return "Uçabilen robot geçer (" + Sabitler.GOL_UCAN_MALIYET + " enerji). Işınlanan gölün ardına ışınlanır ("
                 + Sabitler.GOL_ISINLANMA_MALIYET + " enerji). Diğerleri gölün önünde durur.";
     }
+    @Override public boolean zorlu() { return true; }
+    @Override public boolean gecitsizAlan() { return true; }
     @Override public Color renk() { return new Color(0x9FE3D9); }
 
     @Override public boolean inebilir() { return false; }
@@ -45,5 +47,11 @@ public class MetanGolu extends Zemin {
             dalga.curveTo(x + s * 0.6, yy + s * 0.12, x + s * 0.7, yy + s * 0.12, x + s * 0.85, yy);
             g.draw(dalga);
         }
+    }
+
+    @Override
+    public void girisEfektiUret(Efekt.Uretici u, double x, double y) {
+        u.ekle(Efekt.Tur.YER_HALKASI, x, y + 0.1, new Color(0x2E9E90), 0.16, 0, 2.2, 900, 0);
+        u.ekle(Efekt.Tur.YER_HALKASI, x, y + 0.1, new Color(0x7FD6CA), 0.10, 0, 2.6, 1100, 0);
     }
 }

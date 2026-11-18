@@ -1,0 +1,5 @@
+# Işınlanan (robot 1) sakıza 3 kez yapışır, 4. komutta gölü ışınlanarak geçer
+ILERI 11
+ILERI 11
+ILERI 11
+ILERI 11

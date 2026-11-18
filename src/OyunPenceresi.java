@@ -30,17 +30,37 @@ public final class OyunPenceresi {
 
     /** Başsız çalışır: arayüzü verilen karede çizip PNG olarak kaydeder. */
     public static void ekranGoruntusuAl(Simulasyon simulasyon, String yol, int kare) {
+        ekranGoruntusuAl(simulasyon, yol, kare, -1);
+    }
+
+    /** anim 0..1 verilirse o karenin geçiş animasyonunun o anı çizilir. */
+    public static void ekranGoruntusuAl(Simulasyon simulasyon, String yol, int kare, double anim) {
         System.setProperty("java.awt.headless", "true");
         AnaPanel panel = new AnaPanel(simulasyon);
         int w = 1440, h = 960;
         panel.setSize(w, h);
         AnaPanel.yerlestir(panel);
         AnaPanel.yerlestir(panel);
-        panel.oynatici().karaGit(kare < 0 ? simulasyon.kareler().size() - 1 : kare);
+        int hedefKare = kare < 0 ? simulasyon.kareler().size() - 1 : kare;
         BufferedImage resim = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
-        Graphics2D g = resim.createGraphics();
-        panel.printAll(g);
-        g.dispose();
+        if (anim < 0) {
+            panel.oynatici().karaGit(hedefKare);
+        }
+        if (anim >= 0) {
+            // animasyonu baştan o ana kadar oynat: adım olayları ve parçacıklar oluşsun
+            int adet = 14;
+            for (int i = 0; i <= adet; i++) {
+                panel.oynatici().animasyonAni(hedefKare, anim * i / adet);
+                Graphics2D g = resim.createGraphics();
+                panel.printAll(g);
+                g.dispose();
+                try { Thread.sleep(45); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+            }
+        } else {
+            Graphics2D g = resim.createGraphics();
+            panel.printAll(g);
+            g.dispose();
+        }
         try {
             ImageIO.write(resim, "png", new File(yol));
             System.err.println("Ekran görüntüsü yazıldı: " + yol);

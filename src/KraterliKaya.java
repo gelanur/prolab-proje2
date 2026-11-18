@@ -12,6 +12,7 @@ public class KraterliKaya extends Zemin {
         return Sabitler.KRATER_MALIYET + " enerji, uçabilen " + Sabitler.KRATER_UCAN_MALIYET
                 + ". Atlayabilen robot kayanın ardına iner (" + Sabitler.KRATER_ATLAMA_MALIYET + " enerji).";
     }
+    @Override public boolean zorlu() { return true; }
     @Override public Color renk() { return new Color(0xD9C5D6); }
 
     /** Kaya üzerine atlanıp inilemez. */
@@ -37,5 +38,13 @@ public class KraterliKaya extends Zemin {
         g.draw(new Ellipse2D.Double(x + s * 0.2, y + s * 0.3, s * 0.6, s * 0.4));
         g.setColor(new Color(0xB89BB6));
         g.fill(new Ellipse2D.Double(x + s * 0.3, y + s * 0.4, s * 0.4, s * 0.2));
+    }
+
+    @Override
+    public void girisEfektiUret(Efekt.Uretici u, double x, double y) {
+        for (int i = 0; i < 5; i++) {
+            u.ekle(Efekt.Tur.ELMAS, x + (Math.random() - 0.5) * 0.5, y + (Math.random() - 0.5) * 0.3,
+                    new Color(0xA68AAD), 0.055, 0.55, 0, 650, Math.random() * 3);
+        }
     }
 }

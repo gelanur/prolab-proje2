@@ -19,6 +19,7 @@ public class Sakiz extends Zemin {
                 + Sabitler.SAKIZ_UCAN_MALIYET + " enerjiyle, atlayabilen " + Sabitler.SAKIZ_SICRAMA_MALIYET
                 + " enerjiyle yapışmadan geçer.";
     }
+    @Override public boolean zorlu() { return true; }
     @Override public Color renk() { return new Color(0xFF9CCB); }
 
     @Override
@@ -46,5 +47,13 @@ public class Sakiz extends Zemin {
         g.setColor(new Color(0xE0529A));
         g.setStroke(new BasicStroke((float) (s * 0.05), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         g.drawLine((int) (x + s * 0.72), (int) (y + s * 0.74), (int) (x + s * 0.86), (int) (y + s * 0.88));
+    }
+
+    @Override
+    public void girisEfektiUret(Efekt.Uretici u, double x, double y) {
+        for (int i = 0; i < 4; i++) {
+            u.ekle(Efekt.Tur.HALKA, x + (Math.random() - 0.5) * 0.6, y + (Math.random() - 0.5) * 0.4,
+                    new Color(0xFF4FA3), 0.07 + Math.random() * 0.05, 0.3, 1.6, 700, 0);
+        }
     }
 }

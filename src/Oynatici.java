@@ -1,6 +1,9 @@
 import java.util.List;
 
-/** Kare kare oynatma durumu: hangi karedeyiz, oynatılıyor mu, geçiş animasyonu nerede. */
+/**
+ * Kare kare oynatma durumu: hangi karedeyiz, oynatılıyor mu, geçiş animasyonu nerede.
+ * Bir karede aktif robotun attığı her adım (hücre) sırayla oynatılır.
+ */
 public class Oynatici {
 
     private final Simulasyon simulasyon;
@@ -8,11 +11,11 @@ public class Oynatici {
     private final int robotSayisi;
 
     private int kare = 0;
-    private int onceki = 0;
-    private double anim = 1.0;          // 0..1: önceki kareden şimdiki kareye geçiş
+    private double anim = 1.0;          // 0..1: o karedeki adımların oynatılma ilerlemesi
     private boolean oynuyor = false;
     private double bekle = 0;
-    private int hiz = 55;               // 0..100
+    private int hiz = 70;               // 0..100
+    private boolean kirli = true;       // ekran yeniden çizilmeli mi?
 
     public Oynatici(Simulasyon simulasyon) {
         this.simulasyon = simulasyon;
@@ -24,27 +27,41 @@ public class Oynatici {
     public int kare() { return kare; }
     public int kareSayisi() { return kareler.size(); }
     public Kare simdiki() { return kareler.get(kare); }
-    public Kare onceki() { return kareler.get(onceki); }
     public double anim() { return anim; }
     public boolean oynuyor() { return oynuyor; }
     public int hiz() { return hiz; }
     public int robotSayisi() { return robotSayisi; }
     public int komutSayisi() { return simulasyon.komutlar().size(); }
 
-    /** Animasyonsuz doğrudan kareye gider (ekran görüntüsü için). */
+    /** Ekran görüntüsü testi için: kareye gider ve adımların belirli bir anını gösterir. */
+    public void animasyonAni(int k, double a) {
+        kare = Math.max(0, Math.min(kareler.size() - 1, k));
+        anim = a;
+        kirli = true;
+    }
+
+    /** Doğrudan kareye gider (animasyonsuz). */
     public void karaGit(int k) { git(k, false); }
 
-    public void hizAyarla(int h) { hiz = Math.max(0, Math.min(100, h)); }
+    public void hizAyarla(int h) { hiz = Math.max(0, Math.min(100, h)); kirli = true; }
+
+    /** Bir adımın süresi (ms): hız arttıkça kısalır. */
+    private double adimSuresi() { return 380 - hiz * 3.1; }
 
     /** Kareler arası bekleme (ms) */
-    private double beklemeSuresi() { return 900 - hiz * 8.2; }
+    private double beklemeSuresi() { return 420 - hiz * 3.6; }
 
-    private double animSuresi() { return Math.min(380, beklemeSuresi() * 0.75); }
+    /** Bu karenin animasyon süresi: adım sayısı kadar uzar. */
+    private double animSuresi() {
+        int adim = Math.max(1, simdiki().adimlar().size());
+        return Math.max(160, adim * adimSuresi());
+    }
 
     // ---- Denetimler ----
     public void basa() { git(0, false); oynuyor = false; }
 
-    public void geri() { git(kare - 1, true); }
+    /** Geri giderken animasyon oynatılmaz, kare doğrudan gösterilir. */
+    public void geri() { git(kare - 1, false); }
 
     public void ileri() { git(kare + 1, true); }
 
@@ -68,22 +85,25 @@ public class Oynatici {
         }
         oynuyor = !oynuyor;
         bekle = 0;
+        kirli = true;
     }
 
     private void git(int k, boolean animasyonlu) {
         int hedef = Math.max(0, Math.min(kareler.size() - 1, k));
+        kirli = true;
         if (hedef == kare) {
             return;
         }
-        onceki = kare;
         kare = hedef;
-        anim = animasyonlu ? 0.0 : 1.0;
-        bekle = beklemeSuresi();
+        // hareketi olmayan kare (robot zaten teslim ya da enerjisiz) beklemeden geçilir
+        anim = animasyonlu && !simdiki().adimlar().isEmpty() ? 0.0 : 1.0;
+        bekle = anim < 1.0 ? beklemeSuresi() : beklemeSuresi() * 0.35;
     }
 
     /** Zamanlayıcıdan çağrılır. Bir şey değiştiyse true döner. */
     public boolean tik(double ms) {
-        boolean degisti = false;
+        boolean degisti = kirli;
+        kirli = false;
         if (anim < 1.0) {
             anim = Math.min(1.0, anim + ms / animSuresi());
             degisti = true;
@@ -99,11 +119,5 @@ public class Oynatici {
             }
         }
         return degisti;
-    }
-
-    /** Yumuşak geçiş eğrisi */
-    public double yumusak() {
-        double t = anim;
-        return t * t * (3 - 2 * t);
     }
 }

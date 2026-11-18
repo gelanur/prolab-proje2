@@ -1,0 +1,16 @@
+# Işınlanan gövdesi ve sakız zemini odaklı harita
+BOYUT 12 5
+ENERJI 25
+
+ROBOT 1 ISINLANAN
+ROBOT 2 KIZAKLI
+ROBOT 3 SICRAYAN
+ROBOT 4 HAVALI
+ROBOT 5 PALETLI
+
+HARITA
+1..SSS.~~..H
+2.IIII..SS.H
+3.K.SS.K...H
+4.~~..SSS..H
+5.TT.S...I.H
