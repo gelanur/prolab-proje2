@@ -12,10 +12,8 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JPanel;
 
-/** Haritayı, zeminleri, robot izlerini, adım adım hareketi ve efektleri çizer. */
 public class TahtaPaneli extends JPanel {
 
-    /** Kısa ömürlü efekt parçacığı (duman, kıvılcım, halka, iz...). */
     private static final class Parcacik {
         final Efekt.Tur tur;
         final double x, y, boyut, yukselme, buyume, aci;
@@ -24,9 +22,16 @@ public class TahtaPaneli extends JPanel {
         final double omurNs;
 
         Parcacik(Efekt.Tur tur, double x, double y, Color renk, double boyut, double yukselme,
-                 double buyume, int omurMs, double aci, long dogum) {
-            this.tur = tur; this.x = x; this.y = y; this.renk = renk; this.boyut = boyut;
-            this.yukselme = yukselme; this.buyume = buyume; this.aci = aci; this.dogum = dogum;
+                double buyume, int omurMs, double aci, long dogum) {
+            this.tur = tur;
+            this.x = x;
+            this.y = y;
+            this.renk = renk;
+            this.boyut = boyut;
+            this.yukselme = yukselme;
+            this.buyume = buyume;
+            this.aci = aci;
+            this.dogum = dogum;
             this.omurNs = omurMs * 1_000_000.0;
         }
     }
@@ -54,7 +59,6 @@ public class TahtaPaneli extends JPanel {
         faz = new double[oynatici.robotSayisi()];
     }
 
-    /** Hâlâ ekranda sönmekte olan parçacık var mı? (zamanlayıcı çizmeye devam etsin diye) */
     public boolean parcacikVar() {
         return !parcaciklar.isEmpty();
     }
@@ -67,7 +71,7 @@ public class TahtaPaneli extends JPanel {
 
     private static double[] konumHesapla(Govde govde, Adim a, double t) {
         double p = Math.max(0, Math.min(1, govde.konumIlerlemesi(a, t)));
-        return new double[]{a.sx() + (a.tx() - a.sx()) * p, a.sy() + (a.ty() - a.sy()) * p};
+        return new double[] { a.sx() + (a.tx() - a.sx()) * p, a.sy() + (a.ty() - a.sy()) * p };
     }
 
     /** Adım başlangıç/bitiş olaylarını tetikler (her adım için bir kez). */
@@ -100,7 +104,7 @@ public class TahtaPaneli extends JPanel {
         Yon y = a.yonOnce();
         switch (a.tur()) {
             case ILERI, SAVRULDU -> govde.adimBasladi(b, uretici);
-            case ENGELLENDI -> {            // çarpma kıvılcımı
+            case ENGELLENDI -> { // çarpma kıvılcımı
                 uretici.ekle(Efekt.Tur.YILDIZ, a.sx() + y.dx() * 0.42, a.sy() + y.dy() * 0.42,
                         new Color(0xFF4FA3), 0.10, 0.2, 0.6, 600, 0.4);
                 uretici.ekle(Efekt.Tur.YILDIZ, a.sx() + y.dx() * 0.38 + 0.1, a.sy() + y.dy() * 0.38 - 0.1,
@@ -108,7 +112,8 @@ public class TahtaPaneli extends JPanel {
             }
             case ENERJISIZ -> uretici.ekle(Efekt.Tur.BULUT, a.sx(), a.sy() - 0.3,
                     new Color(0xBFB3C0), 0.12, 0.3, 1.2, 900, 0);
-            default -> { }
+            default -> {
+            }
         }
     }
 
@@ -135,15 +140,14 @@ public class TahtaPaneli extends JPanel {
         double ox = (w - tw - etiket) / 2.0 + etiket;
         double oy = (h - th - etiket) / 2.0 + etiket;
 
-        // kart
-        Shape kart = new RoundRectangle2D.Double(ox - etiket - 8, oy - etiket - 8, tw + etiket + 16, th + etiket + 16, 26, 26);
+        Shape kart = new RoundRectangle2D.Double(ox - etiket - 8, oy - etiket - 8, tw + etiket + 16, th + etiket + 16,
+                26, 26);
         g.setColor(Tema.KART);
         g.fill(kart);
         g.setColor(Tema.KART_KENAR);
-        g.setStroke(new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 1f, new float[]{7f, 6f}, 0f));
+        g.setStroke(new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 1f, new float[] { 7f, 6f }, 0f));
         g.draw(kart);
 
-        // eksen numaraları
         g.setFont(Tema.mono(java.awt.Font.PLAIN, (float) Math.max(10, Math.min(13, hucre * 0.28))));
         g.setColor(Tema.METIN_SOLUK);
         FontMetrics fm = g.getFontMetrics();
@@ -153,10 +157,10 @@ public class TahtaPaneli extends JPanel {
         }
         for (int y = 0; y < harita.yukseklik(); y++) {
             String s = String.valueOf(y);
-            g.drawString(s, (float) (ox - 10 - fm.stringWidth(s)), (float) (oy + y * hucre + (hucre + fm.getAscent()) / 2 - 3));
+            g.drawString(s, (float) (ox - 10 - fm.stringWidth(s)),
+                    (float) (oy + y * hucre + (hucre + fm.getAscent()) / 2 - 3));
         }
 
-        // zeminler
         double bosluk = Math.max(2, hucre * 0.045);
         double yaricap = hucre * 0.22;
         for (int y = 0; y < harita.yukseklik(); y++) {
@@ -179,10 +183,10 @@ public class TahtaPaneli extends JPanel {
             }
         }
 
-        // başlangıç hücreleri
         List<Kare> kareler = oynatici.simulasyon().kareler();
         Kare ilk = kareler.get(0);
-        g.setStroke(new BasicStroke(1.8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 1f, new float[]{4f, 5f}, 0f));
+        g.setStroke(
+                new BasicStroke(1.8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 1f, new float[] { 4f, 5f }, 0f));
         g.setColor(Tema.alfa(Tema.VURGU_KOYU, 150));
         for (RobotGoruntu r : ilk.robotlar()) {
             double cx = ox + (r.x() + 0.5) * hucre, cy = oy + (r.y() + 0.5) * hucre;
@@ -190,7 +194,6 @@ public class TahtaPaneli extends JPanel {
             g.draw(new Ellipse2D.Double(cx - rr, cy - rr, rr * 2, rr * 2));
         }
 
-        // zaman
         long simdi = System.nanoTime();
         double dtMs = Math.min(100, (simdi - sonCizim) / 1_000_000.0);
         sonCizim = simdi;
@@ -218,7 +221,6 @@ public class TahtaPaneli extends JPanel {
             olaylariIsle(simdiki, bu.get(aktif).govde(), adimlar, adimNo, !oynuyor);
         }
 
-        // aktif robotun anlık konumu, yönü ve pozu
         double[] aktifKonum = null;
         Govde.Poz aktifPoz = Govde.Poz.DUZ;
         Yon aktifYon = null;
@@ -240,14 +242,14 @@ public class TahtaPaneli extends JPanel {
             }
         }
 
-        // izler
         int sonIz = oynuyor ? simdiki - 1 : simdiki;
         for (int i = 0; i < n; i++) {
             List<double[]> nokta = new ArrayList<>();
             for (int k = 0; k <= sonIz; k++) {
                 RobotGoruntu r = kareler.get(k).robotlar().get(i);
-                if (nokta.isEmpty() || nokta.get(nokta.size() - 1)[0] != r.x() || nokta.get(nokta.size() - 1)[1] != r.y()) {
-                    nokta.add(new double[]{r.x(), r.y()});
+                if (nokta.isEmpty() || nokta.get(nokta.size() - 1)[0] != r.x()
+                        || nokta.get(nokta.size() - 1)[1] != r.y()) {
+                    nokta.add(new double[] { r.x(), r.y() });
                 }
             }
             if (oynuyor && i == aktif) {
@@ -271,12 +273,12 @@ public class TahtaPaneli extends JPanel {
                     yol.lineTo(px, py);
                 }
             }
-            g.setStroke(new BasicStroke((float) Math.max(3, hucre * 0.08), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g.setStroke(
+                    new BasicStroke((float) Math.max(3, hucre * 0.08), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
             g.setColor(Tema.alfa(Tema.koyulastir(renk, 0.05), 140));
             g.draw(yol);
         }
 
-        // parçacıklar (robotların altında)
         for (int k = parcaciklar.size() - 1; k >= 0; k--) {
             Parcacik pc = parcaciklar.get(k);
             double f = (simdi - pc.dogum) / pc.omurNs;
@@ -295,7 +297,8 @@ public class TahtaPaneli extends JPanel {
             double py = buAktif ? aktifKonum[1] : r.y();
             double cx = ox + (px + 0.5) * hucre, cy = oy + (py + 0.5) * hucre;
             Yon yon = buAktif ? aktifYon : r.yon();
-            Durum durum = buAktif ? once.get(i).durum() : r.durum();    // varınca tik/gri çıksın
+            Durum durum = buAktif ? once.get(i).durum() : r.durum();
+
             double olcek = 1.0;
             if (durum == Durum.TESLIM) {
                 int sira = 0;
@@ -316,7 +319,6 @@ public class TahtaPaneli extends JPanel {
         g.dispose();
     }
 
-    /** Engel, dönüş ve enerji bitişi gibi yerinde adımlar için ortak poz. */
     private static Govde.Poz genelPoz(Adim a, double t, Govde.Poz p) {
         double s = Math.sin(Math.PI * t);
         switch (a.tur()) {
@@ -328,7 +330,8 @@ public class TahtaPaneli extends JPanel {
             }
             case DON: {
                 int yon = a.yonSonra() == a.yonOnce().sag() ? 1 : -1;
-                return new Govde.Poz(0, -0.06 * s, 1, 1 + 0.06 * s, 1 + 0.06 * s, yon * 0.35 * Math.sin(2 * Math.PI * t));
+                return new Govde.Poz(0, -0.06 * s, 1, 1 + 0.06 * s, 1 + 0.06 * s,
+                        yon * 0.35 * Math.sin(2 * Math.PI * t));
             }
             case ENERJISIZ:
                 return new Govde.Poz(0.03 * Math.sin(t * 24) * (1 - t), 0.05 * t, 1, 1 + 0.06 * t, 1 - 0.10 * t, 0);
@@ -391,7 +394,8 @@ public class TahtaPaneli extends JPanel {
                 // yerde kalan çizgi: ömrünün ilk yarısında net, sonra söner
                 int az = (int) Math.max(0, Math.min(255, pc.renk.getAlpha() * (1 - f)));
                 g.setColor(Tema.alfa(pc.renk, az));
-                g.setStroke(new BasicStroke((float) Math.max(2, hucre * 0.045), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                g.setStroke(new BasicStroke((float) Math.max(2, hucre * 0.045), BasicStroke.CAP_ROUND,
+                        BasicStroke.JOIN_ROUND));
                 double l = pc.boyut * hucre / 2;
                 double dx = Math.cos(pc.aci) * l, dy = Math.sin(pc.aci) * l;
                 double iy = oy + (pc.y + 0.5) * hucre;

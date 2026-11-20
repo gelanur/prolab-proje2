@@ -1,7 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
 
-/** Komutları sırayla, her komutu robotlar numara sırasıyla yürüterek simüle eder. */
 public class Simulasyon {
 
     private final Dunya dunya;
@@ -13,11 +12,18 @@ public class Simulasyon {
         this.komutlar = komutlar;
     }
 
-    public Dunya dunya() { return dunya; }
-    public List<Komut> komutlar() { return komutlar; }
-    public List<Kare> kareler() { return kareler; }
+    public Dunya dunya() {
+        return dunya;
+    }
 
-    /** Tüm komut listesini yürütür; her adımın görüntüsünü kare olarak saklar. */
+    public List<Komut> komutlar() {
+        return komutlar;
+    }
+
+    public List<Kare> kareler() {
+        return kareler;
+    }
+
     public Simulasyon calistir() {
         kareler.clear();
         kareler.add(new Kare(0, "", 0, "Başlangıç: robotlar doğuya bakarak dizildi.", dunya.goruntuler(), List.of()));
@@ -58,13 +64,10 @@ public class Simulasyon {
         return "yerinde kaldı. " + konum;
     }
 
-    // ---- Çıktı ----
-
     public Kare sonKare() {
         return kareler.get(kareler.size() - 1);
     }
 
-    /** Her robot için bir satır (numara sırasıyla), ardından TESLIM ve KALAN_ENERJI satırları. */
     public List<String> cikti() {
         Kare son = sonKare();
         List<String> satirlar = new ArrayList<>();

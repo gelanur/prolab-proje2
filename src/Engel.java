@@ -2,15 +2,32 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.Path2D;
 
-/** Engel: hiçbir robot geçemez, hiçbir robot üzerine inemez. */
 public class Engel extends Zemin {
 
-    @Override public char sembol() { return 'X'; }
-    @Override public String gorunenAd() { return "Engel"; }
-    @Override public String aciklama() { return "Hiçbir robot geçemez."; }
-    @Override public Color renk() { return new Color(0x7C5E82); }
+    @Override
+    public char sembol() {
+        return 'X';
+    }
 
-    @Override public boolean inebilir() { return false; }
+    @Override
+    public String gorunenAd() {
+        return "Engel";
+    }
+
+    @Override
+    public String aciklama() {
+        return "Hiçbir robot geçemez.";
+    }
+
+    @Override
+    public Color renk() {
+        return new Color(0x7C5E82);
+    }
+
+    @Override
+    public boolean inebilir() {
+        return false;
+    }
 
     @Override
     public Gecis gecisHesapla(Govde govde, GecisBaglami b) {

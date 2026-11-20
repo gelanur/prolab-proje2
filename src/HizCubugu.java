@@ -9,7 +9,6 @@ import java.awt.geom.RoundRectangle2D;
 import java.util.function.IntConsumer;
 import javax.swing.JComponent;
 
-/** 0-100 arası değer seçtiren pembe kaydırıcı. */
 public class HizCubugu extends JComponent {
 
     private int deger;
@@ -20,8 +19,15 @@ public class HizCubugu extends JComponent {
         this.degisti = degisti;
         setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         MouseAdapter fare = new MouseAdapter() {
-            @Override public void mousePressed(MouseEvent e) { ayarla(e.getX()); }
-            @Override public void mouseDragged(MouseEvent e) { ayarla(e.getX()); }
+            @Override
+            public void mousePressed(MouseEvent e) {
+                ayarla(e.getX());
+            }
+
+            @Override
+            public void mouseDragged(MouseEvent e) {
+                ayarla(e.getX());
+            }
         };
         addMouseListener(fare);
         addMouseMotionListener(fare);

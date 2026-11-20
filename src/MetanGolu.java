@@ -3,20 +3,43 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.Path2D;
 
-/** Metan gölü: uçan geçer; ışınlanan gölün ardına ışınlanır; diğerleri göl önünde durur. */
 public class MetanGolu extends Zemin {
 
-    @Override public char sembol() { return '~'; }
-    @Override public String gorunenAd() { return "Metan gölü"; }
-    @Override public String aciklama() {
+    @Override
+    public char sembol() {
+        return '~';
+    }
+
+    @Override
+    public String gorunenAd() {
+        return "Metan gölü";
+    }
+
+    @Override
+    public String aciklama() {
         return "Uçabilen robot geçer (" + Sabitler.GOL_UCAN_MALIYET + " enerji). Işınlanan gölün ardına ışınlanır ("
                 + Sabitler.GOL_ISINLANMA_MALIYET + " enerji). Diğerleri gölün önünde durur.";
     }
-    @Override public boolean zorlu() { return true; }
-    @Override public boolean gecitsizAlan() { return true; }
-    @Override public Color renk() { return new Color(0x9FE3D9); }
 
-    @Override public boolean inebilir() { return false; }
+    @Override
+    public boolean zorlu() {
+        return true;
+    }
+
+    @Override
+    public boolean gecitsizAlan() {
+        return true;
+    }
+
+    @Override
+    public Color renk() {
+        return new Color(0x9FE3D9);
+    }
+
+    @Override
+    public boolean inebilir() {
+        return false;
+    }
 
     @Override
     public Gecis gecisHesapla(Govde govde, GecisBaglami b) {
@@ -26,7 +49,7 @@ public class MetanGolu extends Zemin {
         if (govde.isinlanabilir()) {
             int x = b.hedefX();
             int y = b.hedefY();
-            while (b.icerde(x, y) && ayniTur(b.zemin(x, y))) {   // göl şeridinin sonunu bul
+            while (b.icerde(x, y) && ayniTur(b.zemin(x, y))) { // göl şeridinin sonunu bul
                 x += b.yon().dx();
                 y += b.yon().dy();
             }

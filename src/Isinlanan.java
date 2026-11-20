@@ -4,24 +4,34 @@ import java.awt.Graphics2D;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
 
-/**
- * KENDİ EKLEDİĞİMİZ GÖVDE: Işınlanan.
- * Yeteneği "ışınlanabilir"dir. Metan gölünü geçemez ama gölün ardındaki ilk uygun
- * hücreye ışınlanır (Sabitler.GOL_ISINLANMA_MALIYET). Başka hiçbir sınıf değiştirilmedi:
- * zeminler yalnızca isinlanabilir() yeteneğine bakar.
- *
- * Efekt: kalkış noktasında portal halkası açılır, robot küçülüp şeffaflaşır, hayalet olarak gölün
- * üzerinden süzülür; varış noktasında portal açılır ve robot büyüyerek normal rengine döner.
- */
 public class Isinlanan extends Govde {
 
     private static final Color RENK = new Color(0x8E5BD6);
 
-    @Override public String ad() { return "ISINLANAN"; }
-    @Override public String gorunenAd() { return "Işınlanan"; }
-    @Override public String yetenekMetni() { return "ışınlanabilir"; }
-    @Override public Color renk() { return RENK; }
-    @Override public boolean isinlanabilir() { return true; }
+    @Override
+    public String ad() {
+        return "ISINLANAN";
+    }
+
+    @Override
+    public String gorunenAd() {
+        return "Işınlanan";
+    }
+
+    @Override
+    public String yetenekMetni() {
+        return "ışınlanabilir";
+    }
+
+    @Override
+    public Color renk() {
+        return RENK;
+    }
+
+    @Override
+    public boolean isinlanabilir() {
+        return true;
+    }
 
     private static boolean isinlanma(Adim adim) {
         return adim.mesafe() > 1.5;
@@ -31,7 +41,7 @@ public class Isinlanan extends Govde {
     public void arkaAksesuarCiz(Graphics2D g, double cx, double cy, double r, double faz) {
         g.setColor(new Color(0xD9C3F7));
         g.setStroke(new BasicStroke((float) (r * 0.12), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND,
-                1f, new float[]{(float) (r * 0.35), (float) (r * 0.3)}, (float) (faz * r * 0.2)));
+                1f, new float[] { (float) (r * 0.35), (float) (r * 0.3) }, (float) (faz * r * 0.2)));
         g.draw(new Ellipse2D.Double(cx - r * 1.3, cy - r * 1.3, r * 2.6, r * 2.6));
     }
 
@@ -57,9 +67,10 @@ public class Isinlanan extends Govde {
         if (!isinlanma(adim)) {
             return t;
         }
-        // kalkışta yerinde solar, hayalet olarak süzülür, varışta yerinde belirir
-        if (t < 0.22) return 0;
-        if (t > 0.78) return 1;
+        if (t < 0.22)
+            return 0;
+        if (t > 0.78)
+            return 1;
         return (t - 0.22) / 0.56;
     }
 
@@ -69,11 +80,11 @@ public class Isinlanan extends Govde {
         if (!isinlanma(b.adim())) {
             return Poz.DUZ;
         }
-        if (t < 0.22) {                         // solma
+        if (t < 0.22) { // solma
             double f = t / 0.22;
             return new Poz(0, 0, 1 - 0.78 * f, 1 - 0.45 * f, 1 - 0.45 * f, 2.0 * f);
         }
-        if (t > 0.78) {                         // belirme
+        if (t > 0.78) { // belirme
             double f = (t - 0.78) / 0.22;
             double pop = 1 + 0.12 * Math.sin(Math.PI * f);
             return new Poz(0, 0, 0.22 + 0.78 * f, (0.55 + 0.45 * f) * pop, (0.55 + 0.45 * f) * pop,

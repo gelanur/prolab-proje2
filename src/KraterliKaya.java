@@ -3,20 +3,38 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.Ellipse2D;
 
-/** Kraterli kaya: uçan 1, atlayan kayanın ardına iner, diğerleri pahalıya geçer. */
 public class KraterliKaya extends Zemin {
 
-    @Override public char sembol() { return 'K'; }
-    @Override public String gorunenAd() { return "Kraterli kaya"; }
-    @Override public String aciklama() {
+    @Override
+    public char sembol() {
+        return 'K';
+    }
+
+    @Override
+    public String gorunenAd() {
+        return "Kraterli kaya";
+    }
+
+    @Override
+    public String aciklama() {
         return Sabitler.KRATER_MALIYET + " enerji, uçabilen " + Sabitler.KRATER_UCAN_MALIYET
                 + ". Atlayabilen robot kayanın ardına iner (" + Sabitler.KRATER_ATLAMA_MALIYET + " enerji).";
     }
-    @Override public boolean zorlu() { return true; }
-    @Override public Color renk() { return new Color(0xD9C5D6); }
 
-    /** Kaya üzerine atlanıp inilemez. */
-    @Override public boolean inebilir() { return false; }
+    @Override
+    public boolean zorlu() {
+        return true;
+    }
+
+    @Override
+    public Color renk() {
+        return new Color(0xD9C5D6);
+    }
+
+    @Override
+    public boolean inebilir() {
+        return false;
+    }
 
     @Override
     public Gecis gecisHesapla(Govde govde, GecisBaglami b) {

@@ -1,4 +1,3 @@
-/** harita.txt ya da komutlar.txt içindeki hatalı satırı bildiren istisna. */
 public class GirdiHatasi extends Exception {
 
     private final String dosya;
@@ -12,7 +11,15 @@ public class GirdiHatasi extends Exception {
         this.neden = neden;
     }
 
-    public String dosya() { return dosya; }
-    public int satir() { return satir; }
-    public String neden() { return neden; }
+    public String dosya() {
+        return dosya;
+    }
+
+    public int satir() {
+        return satir;
+    }
+
+    public String neden() {
+        return neden;
+    }
 }

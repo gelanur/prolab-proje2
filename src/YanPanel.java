@@ -11,7 +11,6 @@ import java.awt.image.BufferedImage;
 import java.util.List;
 import javax.swing.JPanel;
 
-/** Sağ taraf: zemin rehberi ve robot kartları. */
 public class YanPanel extends JPanel {
 
     private static final int GENISLIK = 500;
@@ -58,7 +57,6 @@ public class YanPanel extends JPanel {
         int x = ANA_PAD;
         int y = ANA_PAD + 8;
 
-        // ---- Zemin rehberi ----
         g.setFont(Tema.yazi(java.awt.Font.BOLD, 22f));
         g.setColor(Tema.METIN);
         g.drawString("Zemin rehberi", x, y + 14);
@@ -75,7 +73,6 @@ public class YanPanel extends JPanel {
         g.drawLine(x, y + 4, w - ANA_PAD, y + 4);
         y += 28;
 
-        // ---- Robotlar ----
         g.setFont(Tema.yazi(java.awt.Font.BOLD, 22f));
         g.setColor(Tema.METIN);
         g.drawString("Robotlar", x, y + 8);
@@ -103,7 +100,8 @@ public class YanPanel extends JPanel {
             g.setColor(Tema.BEYAZ);
             g.fill(kutu);
             g.setColor(Tema.alfa(Tema.VURGU_KOYU, 170));
-            g.setStroke(new BasicStroke(1.8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 1f, new float[]{4f, 4f}, 0f));
+            g.setStroke(new BasicStroke(1.8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 1f, new float[] { 4f, 4f },
+                    0f));
             g.draw(new Ellipse2D.Double(x + 6, y + 6, IKON - 12, IKON - 12));
         }
         int tx = x + IKON + 14;
@@ -136,14 +134,13 @@ public class YanPanel extends JPanel {
         g.setColor(Tema.METIN_SOLUK);
         g.drawString(r.govde().yetenekMetni(), tx + adW + 14, y + 18);
 
-        // durum (sağa yaslı)
         g.setFont(Tema.yazi(java.awt.Font.BOLD, 13f));
         String durum = r.durum().aciklama();
-        g.setColor(r.durum() == Durum.TESLIM ? Tema.YESIL : r.durum() == Durum.ENERJISIZ ? Tema.KIRMIZI : Tema.METIN_SOLUK);
+        g.setColor(r.durum() == Durum.TESLIM ? Tema.YESIL
+                : r.durum() == Durum.ENERJISIZ ? Tema.KIRMIZI : Tema.METIN_SOLUK);
         int dw = g.getFontMetrics().stringWidth(durum);
         g.drawString(durum, x + genislik - dw, y + 40);
 
-        // enerji çubuğu
         int barX = tx, barY = y + 28, barW = genislik - 78 - dw - 96, barH = 10;
         g.setColor(Tema.BEYAZ);
         g.fill(new RoundRectangle2D.Double(barX, barY, barW, barH, barH, barH));

@@ -1,4 +1,3 @@
-/** SOL: robotu 90 derece sola döndürür. */
 public class SolKomutu implements Komut {
 
     @Override

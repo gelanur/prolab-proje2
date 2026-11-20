@@ -1,10 +1,7 @@
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Komut adı -> üretici eşlemesi. Yeni komut için tek satır eklenir. */
 public final class KomutKaydi {
-
-    /** Bir komut satırının argümanlarından Komut nesnesi üretir. */
     @FunctionalInterface
     public interface Uretici {
         Komut uret(String[] arguman, String dosya, int satir) throws GirdiHatasi;
@@ -18,7 +15,8 @@ public final class KomutKaydi {
         KAYIT.put("SOL", SolKomutu::uret);
     }
 
-    private KomutKaydi() { }
+    private KomutKaydi() {
+    }
 
     public static Uretici bul(String ad) {
         return KAYIT.get(ad);

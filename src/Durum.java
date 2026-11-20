@@ -1,4 +1,4 @@
-/** Bir robotun durumu. */
+
 public enum Durum {
     AKTIF("yolda"),
     TESLIM("paketi teslim etti"),
@@ -6,7 +6,11 @@ public enum Durum {
 
     private final String aciklama;
 
-    Durum(String aciklama) { this.aciklama = aciklama; }
+    Durum(String aciklama) {
+        this.aciklama = aciklama;
+    }
 
-    public String aciklama() { return aciklama; }
+    public String aciklama() {
+        return aciklama;
+    }
 }

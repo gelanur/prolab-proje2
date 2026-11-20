@@ -1,13 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Gezegen Postacıları.
- *
- * Kullanım:  java Main harita.txt komutlar.txt [--cli] [--png cikti.png [kare]]
- *   --cli          yalnızca metin çıktısı (arayüz açılmaz)
- *   --png dosya    arayüzün ekran görüntüsünü dosyaya yazar (isteğe bağlı kare numarası, varsayılan son kare)
- */
 public class Main {
 
     public static void main(String[] args) {
@@ -35,7 +28,6 @@ public class Main {
             System.exit(2);
         }
 
-        // Her iki dosya da okunur; hata varsa HEPSİ bildirilir ve simülasyon başlatılmaz.
         Senaryo senaryo = null;
         List<Komut> komutlar = null;
         List<String> hatalar = new ArrayList<>();

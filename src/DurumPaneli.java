@@ -7,7 +7,6 @@ import java.awt.geom.RoundRectangle2D;
 import java.util.List;
 import javax.swing.JPanel;
 
-/** Oynatma düğmeleri, sayaçlar, komut listesi ve son adımın açıklaması. */
 public class DurumPaneli extends JPanel {
 
     private final Oynatici oynatici;
@@ -54,21 +53,19 @@ public class DurumPaneli extends JPanel {
         oynat.metinAyarla(oynatici.oynuyor() ? "Duraklat" : "Oynat");
         int w = getWidth();
 
-        // "Hız" etiketi
         g.setFont(Tema.yazi(java.awt.Font.PLAIN, 14f));
         g.setColor(Tema.METIN_SOLUK);
         int hizX = hiz.getX() - 30;
         g.drawString("Hız", hizX, 25);
 
         Kare kare = oynatici.simdiki();
-        // kare sayacı
+
         g.setFont(Tema.yazi(java.awt.Font.PLAIN, 13.5f));
         String kareMetni = "Kare " + (oynatici.kare() + 1) + " / " + oynatici.kareSayisi()
                 + (kare.komutNo() > 0 ? "  (komut " + kare.komutNo() + " / " + oynatici.komutSayisi() + ")"
-                : "  (başlangıç)");
+                        : "  (başlangıç)");
         g.drawString(kareMetni, 2, 66);
 
-        // büyük sayaçlar
         g.setFont(Tema.yazi(java.awt.Font.BOLD, 56f));
         g.setColor(Tema.VURGU_KOYU);
         String teslim = String.valueOf(kare.teslimSayisi());
@@ -96,7 +93,6 @@ public class DurumPaneli extends JPanel {
             komutlariCiz(g, cx0, 98, w - cx0 - 4, kare.komutNo());
         }
 
-        // açıklama (son olay)
         g.setFont(Tema.yazi(java.awt.Font.PLAIN, 13.5f));
         FontMetrics fm = g.getFontMetrics();
         g.setColor(Tema.METIN);

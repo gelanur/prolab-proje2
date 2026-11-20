@@ -3,16 +3,34 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.Path2D;
 
-/** Sıçrayan gövde: kayaların üzerinden atlayabilir. Her hücrede zıplar, inince şok dalgası yayar. */
 public class Sicrayan extends Govde {
 
     private static final Color RENK = new Color(0xFF8A7A);
 
-    @Override public String ad() { return "SICRAYAN"; }
-    @Override public String gorunenAd() { return "Sıçrayan"; }
-    @Override public String yetenekMetni() { return "atlayabilir"; }
-    @Override public Color renk() { return RENK; }
-    @Override public boolean atlayabilir() { return true; }
+    @Override
+    public String ad() {
+        return "SICRAYAN";
+    }
+
+    @Override
+    public String gorunenAd() {
+        return "Sıçrayan";
+    }
+
+    @Override
+    public String yetenekMetni() {
+        return "atlayabilir";
+    }
+
+    @Override
+    public Color renk() {
+        return RENK;
+    }
+
+    @Override
+    public boolean atlayabilir() {
+        return true;
+    }
 
     @Override
     public void arkaAksesuarCiz(Graphics2D g, double cx, double cy, double r, double faz) {
@@ -37,7 +55,6 @@ public class Sicrayan extends Govde {
         double s = Math.sin(Math.PI * t);
         boolean yuksek = b.altinda().zorlu() || b.adim().mesafe() > 1.5;
         double yukseklik = yuksek ? 0.40 : 0.20;
-        // inişe yakın yassılma, havadayken uzama
         double ini = t > 0.82 ? Math.sin(Math.PI * (t - 0.82) / 0.18) : 0;
         double sx = 1 - 0.08 * s + 0.16 * ini;
         double sy = 1 + 0.14 * s - 0.18 * ini;

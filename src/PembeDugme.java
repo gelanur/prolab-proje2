@@ -9,7 +9,6 @@ import java.awt.event.MouseEvent;
 import java.awt.geom.RoundRectangle2D;
 import javax.swing.JComponent;
 
-/** Yuvarlak köşeli pastel düğme. */
 public class PembeDugme extends JComponent {
 
     private String metin;
@@ -24,10 +23,27 @@ public class PembeDugme extends JComponent {
         setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         setFocusable(false);
         addMouseListener(new MouseAdapter() {
-            @Override public void mouseEntered(MouseEvent e) { ustunde = true; repaint(); }
-            @Override public void mouseExited(MouseEvent e) { ustunde = false; basili = false; repaint(); }
-            @Override public void mousePressed(MouseEvent e) { basili = true; repaint(); }
-            @Override public void mouseReleased(MouseEvent e) {
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                ustunde = true;
+                repaint();
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                ustunde = false;
+                basili = false;
+                repaint();
+            }
+
+            @Override
+            public void mousePressed(MouseEvent e) {
+                basili = true;
+                repaint();
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
                 boolean tikla = basili && ustunde;
                 basili = false;
                 repaint();

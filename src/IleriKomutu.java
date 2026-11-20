@@ -11,7 +11,7 @@ public class IleriKomutu implements Komut {
     public void uygula(Robot robot, Dunya dunya) {
         for (int i = 0; i < adim; i++) {
             if (!robot.adimAt(dunya)) {
-                break;      // engel, savrulma, yapışma, enerji bitmesi ya da teslim: kalan adımlar iptal
+                break;
             }
         }
     }
@@ -21,7 +21,6 @@ public class IleriKomutu implements Komut {
         return "ILERI " + adim;
     }
 
-    /** komutlar.txt satırından üretici: ILERI n (n: 1-99) */
     static Komut uret(String[] arguman, String dosya, int satir) throws GirdiHatasi {
         if (arguman.length != 1) {
             throw new GirdiHatasi(dosya, satir, "ILERI komutu tam olarak bir sayı ister (ILERI n)");

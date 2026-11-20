@@ -3,16 +3,34 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.Path2D;
 
-/** Kızaklı gövde: buzun üzerinde buz bitene kadar kayabilir. Kayarken uzar, iki kızak izi ve buz kırığı bırakır. */
 public class Kizakli extends Govde {
 
     private static final Color RENK = new Color(0xF0648C);
 
-    @Override public String ad() { return "KIZAKLI"; }
-    @Override public String gorunenAd() { return "Kızaklı"; }
-    @Override public String yetenekMetni() { return "kayabilir"; }
-    @Override public Color renk() { return RENK; }
-    @Override public boolean kayabilir() { return true; }
+    @Override
+    public String ad() {
+        return "KIZAKLI";
+    }
+
+    @Override
+    public String gorunenAd() {
+        return "Kızaklı";
+    }
+
+    @Override
+    public String yetenekMetni() {
+        return "kayabilir";
+    }
+
+    @Override
+    public Color renk() {
+        return RENK;
+    }
+
+    @Override
+    public boolean kayabilir() {
+        return true;
+    }
 
     @Override
     public void arkaAksesuarCiz(Graphics2D g, double cx, double cy, double r, double faz) {
@@ -40,7 +58,6 @@ public class Kizakli extends Govde {
 
     @Override
     public double konumIlerlemesi(Adim adim, double t) {
-        // uzun kaymada hızlı başlar, yavaşça durur
         return adim.mesafe() > 1.5 ? 1 - (1 - t) * (1 - t) : t;
     }
 
@@ -49,7 +66,7 @@ public class Kizakli extends Govde {
         if (b.altinda().kaygan()) {
             Yon y = b.yon();
             double aci = Math.atan2(y.dy(), y.dx());
-            for (int i = -1; i <= 1; i += 2) {      // iki kızak izi
+            for (int i = -1; i <= 1; i += 2) { // iki kızak izi
                 u.ekle(Efekt.Tur.IZ, b.x() - y.dx() * 0.2 + (-y.dy()) * 0.14 * i,
                         b.y() + 0.28 - y.dy() * 0.2 + y.dx() * 0.14 * i,
                         new Color(0xFFFFFF), 0.5, 0, 0, 1300, aci);

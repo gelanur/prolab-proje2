@@ -6,10 +6,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/** komutlar.txt okuyucusu. Hatalı satırda GirdiHatasi fırlatır; hiçbir satırı sessizce yutmaz. */
 public final class KomutOkuyucu {
 
-    private KomutOkuyucu() { }
+    private KomutOkuyucu() {
+    }
 
     public static List<Komut> oku(String yol) throws GirdiHatasi {
         List<Komut> komutlar = new ArrayList<>();

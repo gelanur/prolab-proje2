@@ -1,7 +1,4 @@
-/**
- * Zeminin karar verirken gördüğü, YALNIZCA OKUNABİLİR dünya görünümü.
- * Zemin sınıfları dünyayı değiştiremez; sadece sorabilir ve bir Gecis döndürür.
- */
+
 public final class GecisBaglami {
 
     private final Dunya dunya;
@@ -16,18 +13,35 @@ public final class GecisBaglami {
         this.yon = yon;
     }
 
-    public int robotX() { return robotX; }
-    public int robotY() { return robotY; }
-    public Yon yon() { return yon; }
+    public int robotX() {
+        return robotX;
+    }
 
-    /** Girilmek istenen hücre */
-    public int hedefX() { return robotX + yon.dx(); }
-    public int hedefY() { return robotY + yon.dy(); }
+    public int robotY() {
+        return robotY;
+    }
 
-    public boolean icerde(int x, int y) { return dunya.harita().icerde(x, y); }
+    public Yon yon() {
+        return yon;
+    }
 
-    public Zemin zemin(int x, int y) { return dunya.harita().zemin(x, y); }
+    public int hedefX() {
+        return robotX + yon.dx();
+    }
 
-    /** Hücrede haritada duran (teslim olmamış) başka bir robot var mı? */
-    public boolean dolu(int x, int y) { return dunya.robotVar(x, y); }
+    public int hedefY() {
+        return robotY + yon.dy();
+    }
+
+    public boolean icerde(int x, int y) {
+        return dunya.harita().icerde(x, y);
+    }
+
+    public Zemin zemin(int x, int y) {
+        return dunya.harita().zemin(x, y);
+    }
+
+    public boolean dolu(int x, int y) {
+        return dunya.robotVar(x, y);
+    }
 }

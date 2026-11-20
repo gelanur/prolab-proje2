@@ -3,7 +3,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-/** Harita + robotlar. Komutlar bu dünyada, robot numarası sırasıyla yürütülür. */
 public class Dunya {
 
     private final Harita harita;
@@ -19,11 +18,14 @@ public class Dunya {
         robotlar.sort((a, b) -> Integer.compare(a.numara(), b.numara()));
     }
 
-    public Harita harita() { return harita; }
+    public Harita harita() {
+        return harita;
+    }
 
-    public List<Robot> robotlar() { return Collections.unmodifiableList(robotlar); }
+    public List<Robot> robotlar() {
+        return Collections.unmodifiableList(robotlar);
+    }
 
-    /** (x, y) hücresinde haritada duran bir robot var mı? Teslim olan robotlar haritadan kalkmıştır. */
     public boolean robotVar(int x, int y) {
         for (Robot r : robotlar) {
             if (r.haritadaMi() && r.x() == x && r.y() == y) {
@@ -33,7 +35,6 @@ public class Dunya {
         return false;
     }
 
-    /** Zemin kurallarının gördüğü salt okunur görünüm. */
     public GecisBaglami baglam(Robot robot) {
         return new GecisBaglami(this, robot.x(), robot.y(), robot.yon());
     }

@@ -3,19 +3,38 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.Line2D;
 
-/** Buz kabuğu: kayabilen robot buz bitene kadar tek adımda kayar. */
 public class BuzKabugu extends Zemin {
 
-    @Override public char sembol() { return 'I'; }
-    @Override public String gorunenAd() { return "Buz kabuğu"; }
-    @Override public String aciklama() {
+    @Override
+    public char sembol() {
+        return 'I';
+    }
+
+    @Override
+    public String gorunenAd() {
+        return "Buz kabuğu";
+    }
+
+    @Override
+    public String aciklama() {
         return "Kayabilen robot " + Sabitler.BUZ_KAYMA_MALIYET + " enerjiyle buz bitene kadar kayar. Uçabilen "
                 + Sabitler.BUZ_UCAN_MALIYET + ", diğerleri " + Sabitler.BUZ_MALIYET + " enerji.";
     }
-    @Override public boolean zorlu() { return true; }
-    @Override public Color renk() { return new Color(0xCFEBFC); }
 
-    @Override public boolean kaygan() { return true; }
+    @Override
+    public boolean zorlu() {
+        return true;
+    }
+
+    @Override
+    public Color renk() {
+        return new Color(0xCFEBFC);
+    }
+
+    @Override
+    public boolean kaygan() {
+        return true;
+    }
 
     @Override
     public Gecis gecisHesapla(Govde govde, GecisBaglami b) {
@@ -25,7 +44,6 @@ public class BuzKabugu extends Zemin {
         if (govde.kayabilir()) {
             int x = b.hedefX();
             int y = b.hedefY();
-            // Önündeki hücre boşta ve hâlâ buzsa kaymaya devam et
             while (true) {
                 int nx = x + b.yon().dx();
                 int ny = y + b.yon().dy();

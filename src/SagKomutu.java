@@ -1,4 +1,3 @@
-/** SAG: robotu 90 derece sağa döndürür. */
 public class SagKomutu implements Komut {
 
     @Override

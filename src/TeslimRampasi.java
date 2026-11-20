@@ -4,17 +4,32 @@ import java.awt.Graphics2D;
 import java.awt.geom.Line2D;
 import java.awt.geom.Rectangle2D;
 
-/** Teslim rampası: giren robot 1 enerji öder, paketini teslim eder ve haritadan kalkar. */
 public class TeslimRampasi extends Zemin {
 
-    @Override public char sembol() { return 'H'; }
-    @Override public String gorunenAd() { return "Teslim rampası"; }
-    @Override public String aciklama() {
+    @Override
+    public char sembol() {
+        return 'H';
+    }
+
+    @Override
+    public String gorunenAd() {
+        return "Teslim rampası";
+    }
+
+    @Override
+    public String aciklama() {
         return "Giren robot " + Sabitler.RAMPA_MALIYET + " enerji öder, paketini teslim eder ve haritadan kalkar.";
     }
-    @Override public Color renk() { return new Color(0xFFE3BF); }
 
-    @Override public boolean teslimNoktasi() { return true; }
+    @Override
+    public Color renk() {
+        return new Color(0xFFE3BF);
+    }
+
+    @Override
+    public boolean teslimNoktasi() {
+        return true;
+    }
 
     @Override
     public Gecis gecisHesapla(Govde govde, GecisBaglami b) {
@@ -35,7 +50,7 @@ public class TeslimRampasi extends Zemin {
 
     @Override
     public void girisEfektiUret(Efekt.Uretici u, double x, double y) {
-        Color[] renkler = {new Color(0xFF6FA8), new Color(0xFFD166), new Color(0xB28DFF), new Color(0x6FD3B0)};
+        Color[] renkler = { new Color(0xFF6FA8), new Color(0xFFD166), new Color(0xB28DFF), new Color(0x6FD3B0) };
         for (int i = 0; i < 12; i++) {
             u.ekle(Efekt.Tur.YILDIZ, x + (Math.random() - 0.5) * 0.8, y + (Math.random() - 0.3) * 0.6,
                     renkler[i % renkler.length], 0.08 + Math.random() * 0.05, 0.9, 0.4, 1000, Math.random() * 3);

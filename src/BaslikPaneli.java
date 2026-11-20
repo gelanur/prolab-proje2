@@ -5,10 +5,10 @@ import java.awt.geom.Path2D;
 import java.awt.geom.RoundRectangle2D;
 import javax.swing.JPanel;
 
-/** Başlık, alt başlık ve küçük paket simgesi. */
 public class BaslikPaneli extends JPanel {
 
-    private static final String[] SAYILAR = {"sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"};
+    private static final String[] SAYILAR = { "sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz",
+            "dokuz" };
     private final int robotSayisi;
 
     public BaslikPaneli(int robotSayisi) {
@@ -28,7 +28,9 @@ public class BaslikPaneli extends JPanel {
         g.setFont(Tema.yazi(java.awt.Font.PLAIN, 14.5f));
         g.setColor(Tema.METIN_SOLUK);
         String sayi = robotSayisi >= 1 && robotSayisi <= 9 ? SAYILAR[robotSayisi] : String.valueOf(robotSayisi);
-        g.drawString("Aynı komut listesi, " + sayi + " farklı robot gövdesi. Amaç: paketleri sağ kenardaki teslim rampasına ulaştırmak.",
+        g.drawString(
+                "Aynı komut listesi, " + sayi
+                        + " farklı robot gövdesi. Amaç: paketleri sağ kenardaki teslim rampasına ulaştırmak.",
                 66, 68);
         g.dispose();
     }

@@ -6,13 +6,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
 
-/**
- * harita.txt okuyucusu. Hatalı satırda GirdiHatasi (satır no + neden) fırlatır.
- * Dosya yalnızca standart sınıflarla (BufferedReader/FileReader) okunur.
- */
 public final class HaritaOkuyucu {
 
-    private HaritaOkuyucu() { }
+    private HaritaOkuyucu() {
+    }
 
     public static Senaryo oku(String yol) throws GirdiHatasi {
         Integer genislik = null;
@@ -55,8 +52,8 @@ public final class HaritaOkuyucu {
                                 throw new GirdiHatasi(yol, no, "sütun " + x + ": ROBOT " + robotNo
                                         + " için ikinci bir başlangıç hücresi");
                             }
-                            baslangic.put(robotNo, new int[]{x, okunanSatir});
-                            zeminler[okunanSatir][x] = ZeminKaydi.olustur('.');   // başlangıç hücresi düzdür
+                            baslangic.put(robotNo, new int[] { x, okunanSatir });
+                            zeminler[okunanSatir][x] = ZeminKaydi.olustur('.'); // başlangıç hücresi düzdür
                         } else {
                             Zemin z = ZeminKaydi.olustur(c);
                             if (z == null) {

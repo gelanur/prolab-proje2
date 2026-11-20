@@ -10,10 +10,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/** Pastel şeker pembesi renk ve yazı tipi ayarları. */
 public final class Tema {
 
-    private Tema() { }
+    private Tema() {
+    }
 
     public static final Color ARKA = new Color(0xFFF1F6);
     public static final Color KART = new Color(0xFFE3EE);
@@ -27,9 +27,9 @@ public final class Tema {
     public static final Color YESIL = new Color(0x2DAA7A);
     public static final Color KIRMIZI = new Color(0xD9455F);
 
-    private static final String[] YAZI_ADAYLARI = {"Nunito", "Quicksand", "Poppins", "Inter", "Segoe UI",
-            "Helvetica Neue", "DejaVu Sans"};
-    private static final String[] MONO_ADAYLARI = {"JetBrains Mono", "Consolas", "Menlo", "DejaVu Sans Mono"};
+    private static final String[] YAZI_ADAYLARI = { "Nunito", "Quicksand", "Poppins", "Inter", "Segoe UI",
+            "Helvetica Neue", "DejaVu Sans" };
+    private static final String[] MONO_ADAYLARI = { "JetBrains Mono", "Consolas", "Menlo", "DejaVu Sans Mono" };
 
     private static final String YAZI = bul(YAZI_ADAYLARI, Font.SANS_SERIF);
     private static final String MONO = bul(MONO_ADAYLARI, Font.MONOSPACED);

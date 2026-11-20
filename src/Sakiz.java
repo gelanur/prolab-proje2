@@ -4,23 +4,34 @@ import java.awt.Graphics2D;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
 
-/**
- * KENDİ EKLEDİĞİMİZ ZEMİN: Sakız (harita karakteri S).
- * Yapışkan zemindir. Uçabilen gövde üzerinden süzülür, atlayabilen gövde sıçrayarak yapışmadan geçer,
- * diğer gövdeler girer ve yapışıp kalır (komutun kalan adımları iptal olur).
- * Kural yalnızca gövde yeteneklerine bakar; hiçbir gövde sınıfı değişmedi.
- */
 public class Sakiz extends Zemin {
 
-    @Override public char sembol() { return 'S'; }
-    @Override public String gorunenAd() { return "Sakız"; }
-    @Override public String aciklama() {
+    @Override
+    public char sembol() {
+        return 'S';
+    }
+
+    @Override
+    public String gorunenAd() {
+        return "Sakız";
+    }
+
+    @Override
+    public String aciklama() {
         return Sabitler.SAKIZ_MALIYET + " enerji ve robot yapışır: komut kesilir. Uçabilen "
                 + Sabitler.SAKIZ_UCAN_MALIYET + " enerjiyle, atlayabilen " + Sabitler.SAKIZ_SICRAMA_MALIYET
                 + " enerjiyle yapışmadan geçer.";
     }
-    @Override public boolean zorlu() { return true; }
-    @Override public Color renk() { return new Color(0xFF9CCB); }
+
+    @Override
+    public boolean zorlu() {
+        return true;
+    }
+
+    @Override
+    public Color renk() {
+        return new Color(0xFF9CCB);
+    }
 
     @Override
     public Gecis gecisHesapla(Govde govde, GecisBaglami b) {

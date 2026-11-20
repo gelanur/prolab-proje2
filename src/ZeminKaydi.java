@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-/** Harita karakteri -> zemin üreticisi. Yeni zemin için tek satır eklenir. */
 public final class ZeminKaydi {
 
     private static final Map<Character, Supplier<Zemin>> KAYIT = new LinkedHashMap<>();
@@ -17,18 +16,17 @@ public final class ZeminKaydi {
         KAYIT.put('I', BuzKabugu::new);
         KAYIT.put('X', Engel::new);
         KAYIT.put('H', TeslimRampasi::new);
-        KAYIT.put('S', Sakiz::new);              // kendi eklediğimiz zemin
+        KAYIT.put('S', Sakiz::new);
     }
 
-    private ZeminKaydi() { }
+    private ZeminKaydi() {
+    }
 
-    /** Bilinmeyen karakter için null döner. */
     public static Zemin olustur(char sembol) {
         Supplier<Zemin> uretici = KAYIT.get(sembol);
         return uretici == null ? null : uretici.get();
     }
 
-    /** Rehber için her türden bir örnek. */
     public static List<Zemin> ornekler() {
         List<Zemin> liste = new ArrayList<>();
         for (Supplier<Zemin> s : KAYIT.values()) {
