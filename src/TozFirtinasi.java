@@ -20,7 +20,7 @@ public class TozFirtinasi extends Zemin {
                 + " enerjiyle girer ama savrulur: ilerleyemez, komut kesilir.";
     }
 
-    @Override
+    @Override               //ARAYÜZ
     public boolean zorlu() {
         return true;
     }

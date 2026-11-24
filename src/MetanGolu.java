@@ -21,7 +21,7 @@ public class MetanGolu extends Zemin {
                 + Sabitler.GOL_ISINLANMA_MALIYET + " enerji). Diğerleri gölün önünde durur.";
     }
 
-    @Override
+    @Override               //ARAYÜZ
     public boolean zorlu() {
         return true;
     }
@@ -49,7 +49,7 @@ public class MetanGolu extends Zemin {
         if (govde.isinlanabilir()) {
             int x = b.hedefX();
             int y = b.hedefY();
-            while (b.icerde(x, y) && ayniTur(b.zemin(x, y))) { // göl şeridinin sonunu bul
+            while (b.icerde(x, y) && ayniTur(b.zemin(x, y))) {    // göl şeridinin sonunu bul
                 x += b.yon().dx();
                 y += b.yon().dy();
             }
@@ -58,7 +58,7 @@ public class MetanGolu extends Zemin {
         return Gecis.engel();
     }
 
-    @Override
+    @Override      //arayüz
     public void ikonCiz(Graphics2D g, double x, double y, double s) {
         g.setColor(new Color(0x3BA597));
         g.setStroke(new BasicStroke((float) (s * 0.06), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));

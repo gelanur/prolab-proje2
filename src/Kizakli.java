@@ -32,7 +32,7 @@ public class Kizakli extends Govde {
         return true;
     }
 
-    @Override
+    @Override                   //ARAYÜZ
     public void arkaAksesuarCiz(Graphics2D g, double cx, double cy, double r, double faz) {
         double y = cy + r * 1.05;
         Path2D kizak = new Path2D.Double();

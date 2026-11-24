@@ -11,7 +11,7 @@ import javax.swing.SwingUtilities;
 
 public final class OyunPenceresi {
 
-    private OyunPenceresi() {
+    private OyunPenceresi() {               //arayüz
     }
 
     public static void ac(Simulasyon simulasyon) {

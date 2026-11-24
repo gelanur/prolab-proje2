@@ -21,7 +21,7 @@ public class KraterliKaya extends Zemin {
                 + ". Atlayabilen robot kayanın ardına iner (" + Sabitler.KRATER_ATLAMA_MALIYET + " enerji).";
     }
 
-    @Override
+    @Override           //ARAYÜZ
     public boolean zorlu() {
         return true;
     }

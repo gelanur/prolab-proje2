@@ -22,7 +22,7 @@ public class Paletli extends Govde {
         return "özel yeteneği yok";
     }
 
-    @Override
+    @Override                   //ARAYÜZ
     public Color renk() {
         return RENK;
     }

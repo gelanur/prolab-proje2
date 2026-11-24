@@ -7,7 +7,7 @@ public class IleriKomutu implements Komut {
         this.adim = adim;
     }
 
-    @Override
+    @Override                       //ssözleşmedeki metodu uygula robotu ve zemini alır
     public void uygula(Robot robot, Dunya dunya) {
         for (int i = 0; i < adim; i++) {
             if (!robot.adimAt(dunya)) {
@@ -29,7 +29,7 @@ public class IleriKomutu implements Komut {
             throw new GirdiHatasi(dosya, satir, "ILERI için geçersiz sayı: '" + arguman[0] + "'");
         }
         int n = Integer.parseInt(arguman[0]);
-        if (n < Sabitler.ILERI_EN_AZ || n > Sabitler.ILERI_EN_COK) {
+        if (n < Sabitler.ILERI_EN_AZ || n > Sabitler.ILERI_EN_COK) {     //n sayısı 1-99 arasında değilse hata fırlatır
             throw new GirdiHatasi(dosya, satir, "ILERI n için n " + Sabitler.ILERI_EN_AZ + "-"
                     + Sabitler.ILERI_EN_COK + " arasında olmalı (verilen: " + n + ")");
         }

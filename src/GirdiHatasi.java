@@ -1,7 +1,7 @@
 public class GirdiHatasi extends Exception {
 
     private final String dosya;
-    private final int satir;
+    private final int satir;                    //hangi dosyada ve satırda hata oluştuğunu tutar
     private final String neden;
 
     public GirdiHatasi(String dosya, int satir, String neden) {

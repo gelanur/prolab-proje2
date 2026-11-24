@@ -5,13 +5,13 @@ public class Main {
 
     public static void main(String[] args) {
         List<String> yollar = new ArrayList<>();
-        boolean sadeceMetin = false; // sadece metin modu
-        String png = null; // png dosyası alır
-        int pngKare = -1; // png dosyası için kare numarası
-        double pngAnim = -1; // png dosyası için animasyon süresi
+        boolean sadeceMetin = false;                                 // sadece metin modu
+        String png = null;                                           // png dosyası alır
+        int pngKare = -1;                                           // png dosyası için kare numarası
+        double pngAnim = -1;                                        // png dosyası için animasyon süresi
         for (int i = 0; i < args.length; i++) {
             if (args[i].equals("--cli")) {
-                sadeceMetin = true;
+                sadeceMetin = true;                                // sadece metin alır
             } else if (args[i].equals("--png") && i + 1 < args.length) {
                 png = args[++i];
                 if (i + 1 < args.length && args[i + 1].matches("\\d+")) {

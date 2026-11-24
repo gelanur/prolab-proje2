@@ -29,7 +29,7 @@ public class Isinlanan extends Govde {
     }
 
     @Override
-    public boolean isinlanabilir() {
+    public boolean isinlanabilir() {                //simulasyon
         return true;
     }
 
@@ -37,7 +37,7 @@ public class Isinlanan extends Govde {
         return adim.mesafe() > 1.5;
     }
 
-    @Override
+    @Override                                             //ara yüz
     public void arkaAksesuarCiz(Graphics2D g, double cx, double cy, double r, double faz) {
         g.setColor(new Color(0xD9C3F7));
         g.setStroke(new BasicStroke((float) (r * 0.12), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND,

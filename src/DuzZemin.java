@@ -18,7 +18,7 @@ public class DuzZemin extends Zemin {
         return "Her gövde için " + Sabitler.DUZ_MALIYET + " enerji.";
     }
 
-    @Override
+    @Override               //ARAYÜZ
     public Color renk() {
         return new Color(0xFFF8FB);
     }

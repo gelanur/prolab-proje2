@@ -32,7 +32,7 @@ public class Sicrayan extends Govde {
         return true;
     }
 
-    @Override
+    @Override                   //ARAYÜZ
     public void arkaAksesuarCiz(Graphics2D g, double cx, double cy, double r, double faz) {
         Path2D yay = new Path2D.Double();
         double ust = cy + r * 0.75, alt = cy + r * 1.35;

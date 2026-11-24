@@ -10,14 +10,14 @@ public class Robot {
     private int y;
     private Yon yon = Yon.E;
     private int enerji;
-    private Durum durum = Durum.AKTIF;
-    private final List<Adim> adimKaydi = new ArrayList<>();
+    private Durum durum = Durum.AKTIF;                  //aktif,teslim,enerjisiz
+    private final List<Adim> adimKaydi = new ArrayList<>();             //robotun adım kaydı
 
     public Robot(int numara, Govde govde, int enerji, int x, int y) {
         this.numara = numara;
         this.govde = govde;
         this.baslangicEnerji = enerji;
-        this.enerji = enerji;
+        this.enerji = enerji;                           //robotun anlık enerjisi
         this.x = x;
         this.y = y;
     }
@@ -84,7 +84,7 @@ public class Robot {
         }
         int hx = x + yon.dx();
         int hy = y + yon.dy();
-        if (!dunya.harita().icerde(hx, hy) || dunya.robotVar(hx, hy)) {
+        if (!dunya.harita().icerde(hx, hy) || dunya.robotVar(hx, hy)) {    //robot harita dışında veya başka robotun üstünde ise engellendi yaz
             adimKaydi.add(Adim.yerinde(Adim.Tur.ENGELLENDI, x, y, yon));
             return false;
         }
@@ -101,7 +101,7 @@ public class Robot {
         }
         int sx = x;
         int sy = y;
-        enerji -= gecis.maliyet();
+        enerji -= gecis.maliyet();                                  //enerji düşürme
         if (gecis.hareketVar()) {
             x = gecis.hedefX();
             y = gecis.hedefY();
@@ -114,7 +114,7 @@ public class Robot {
         } else {
             adimKaydi.add(Adim.yerinde(Adim.Tur.SAVRULDU, x, y, yon));
         }
-        return aktifMi() && !gecis.komutuKes();
+        return aktifMi() && !gecis.komutuKes();                     //robot aktif ve komut kesilmediyse true döndür
     }
 
     public List<Adim> adimKaydiniAl() {

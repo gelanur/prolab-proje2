@@ -1,5 +1,5 @@
 public interface Komut {
     void uygula(Robot robot, Dunya dunya);
 
-    String metin();
+    String metin(); //komutların alındığı yer
 }

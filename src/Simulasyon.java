@@ -31,11 +31,11 @@ public class Simulasyon {
         for (Komut komut : komutlar) {
             komutNo++;
             for (Robot robot : dunya.robotlar()) {
-                RobotGoruntu once = robot.goruntu();
+                RobotGoruntu once = robot.goruntu();                       // komut önceki robotun görüntüsü
                 komut.uygula(robot, dunya);
                 RobotGoruntu sonra = robot.goruntu();
                 String mesaj = "Komut " + komutNo + " (" + komut.metin() + "), R" + robot.numara() + " "
-                        + robot.govde().ad() + ": " + anlat(once, sonra);
+                   + robot.govde().ad() + ": " + anlat(once, sonra);
                 kareler.add(new Kare(komutNo, komut.metin(), robot.numara(), mesaj, dunya.goruntuler(),
                         robot.adimKaydiniAl()));
             }

@@ -153,8 +153,7 @@ public final class HaritaOkuyucu {
             throw new GirdiHatasi(yol, no, "HARITA satırı bulunamadı");
         }
         if (okunanSatir < yukseklik) {
-            throw new GirdiHatasi(yol, no, "harita " + yukseklik + " satır olmalı, yalnızca " + okunanSatir
-                    + " satır var");
+            throw new GirdiHatasi(yol, no, "harita " + yukseklik + " satır olmalı, yalnızca " + okunanSatir + " satır var");
         }
         for (Integer robotNo : govdeler.keySet()) {
             if (!baslangic.containsKey(robotNo)) {

@@ -23,7 +23,7 @@ public class Sakiz extends Zemin {
                 + " enerjiyle yapışmadan geçer.";
     }
 
-    @Override
+    @Override                       //ARAYÜZ
     public boolean zorlu() {
         return true;
     }

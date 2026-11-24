@@ -37,7 +37,7 @@ public final class Gecis {
         return new Gecis(false, maliyet, 0, 0, false, true, false);
     }
 
-    public Gecis komutuKesen() {
+    public Gecis komutuKesen() {                //sakız
         return new Gecis(engellendi, maliyet, hedefX, hedefY, hareketVar, true, teslim);
     }
 

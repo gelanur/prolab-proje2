@@ -21,7 +21,7 @@ public class TeslimRampasi extends Zemin {
         return "Giren robot " + Sabitler.RAMPA_MALIYET + " enerji öder, paketini teslim eder ve haritadan kalkar.";
     }
 
-    @Override
+    @Override                       //ARAYÜZ
     public Color renk() {
         return new Color(0xFFE3BF);
     }

@@ -21,7 +21,7 @@ public class BuzKabugu extends Zemin {
                 + Sabitler.BUZ_UCAN_MALIYET + ", diğerleri " + Sabitler.BUZ_MALIYET + " enerji.";
     }
 
-    @Override
+    @Override           //ARAYÜZ
     public boolean zorlu() {
         return true;
     }

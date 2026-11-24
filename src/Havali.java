@@ -24,7 +24,7 @@ public class Havali extends Govde {
         return "uçabilir";
     }
 
-    @Override
+    @Override                   //ARAYÜZ
     public Color renk() {
         return RENK;
     }

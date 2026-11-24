@@ -11,7 +11,7 @@ public abstract class Zemin {
 
     public abstract Color renk();
 
-    public abstract Gecis gecisHesapla(Govde govde, GecisBaglami baglam);
+    public abstract Gecis gecisHesapla(Govde govde, GecisBaglami baglam);                   //geçiş hesaplama
 
     public abstract void ikonCiz(Graphics2D g, double x, double y, double s);
 

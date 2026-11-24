@@ -5,10 +5,9 @@ import java.awt.geom.Path2D;
 import java.awt.geom.RoundRectangle2D;
 import javax.swing.JPanel;
 
-public class BaslikPaneli extends JPanel {
+public class BaslikPaneli extends JPanel {          //Başlık paneli, robot sayısı ve kısa açıklama içerir.
 
-    private static final String[] SAYILAR = { "sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz",
-            "dokuz" };
+    private static final String[] SAYILAR = { "sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz","dokuz" };
     private final int robotSayisi;
 
     public BaslikPaneli(int robotSayisi) {
@@ -17,7 +16,7 @@ public class BaslikPaneli extends JPanel {
         setPreferredSize(new Dimension(760, 84));
     }
 
-    @Override
+    @Override               //arayüz
     protected void paintComponent(Graphics g0) {
         Graphics2D g = (Graphics2D) g0.create();
         Tema.kaliteAc(g);

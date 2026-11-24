@@ -8,7 +8,7 @@ public final class GovdeKaydi {
 
     private static final Map<String, Supplier<Govde>> KAYIT = new LinkedHashMap<>();
 
-    static {
+    static {                    //gövde üreticilerini kaydeder
         KAYIT.put("PALETLI", Paletli::new);
         KAYIT.put("SICRAYAN", Sicrayan::new);
         KAYIT.put("HAVALI", Havali::new);

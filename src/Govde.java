@@ -35,7 +35,7 @@ public abstract class Govde {
         return t;
     }
 
-    public Poz hareketPozu(AdimBaglami b) {
+    public Poz hareketPozu(AdimBaglami b) {         //arayüz
         return Poz.DUZ;
     }
 

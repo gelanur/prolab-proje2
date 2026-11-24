@@ -19,7 +19,7 @@ public class Engel extends Zemin {
         return "Hiçbir robot geçemez.";
     }
 
-    @Override
+    @Override                   //ARAYÜZ
     public Color renk() {
         return new Color(0x7C5E82);
     }

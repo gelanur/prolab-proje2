@@ -33,7 +33,7 @@ public class HizCubugu extends JComponent {
         addMouseMotionListener(fare);
     }
 
-    private void ayarla(int x) {
+    private void ayarla(int x) {                            //Hız belirleme
         int kenar = 10;
         double oran = (x - kenar) / (double) (getWidth() - 2 * kenar);
         deger = (int) Math.round(Math.max(0, Math.min(1, oran)) * 100);
